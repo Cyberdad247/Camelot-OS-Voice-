@@ -12,6 +12,7 @@ import VoiceFinder from './components/VoiceFinder';
 import AiResultCard from './components/AiResultCard';
 import { VtuberStudio } from './components/VtuberStudio';
 import { TopologyMatrix } from './components/TopologyMatrix';
+import { MeshOfflineIndicator } from './components/MeshOfflineIndicator';
 import { FilterState, AiRecommendation } from './types';
 import { Info, ShieldAlert, Check, X, Lock } from 'lucide-react';
 
@@ -168,6 +169,9 @@ const App: React.FC = () => {
           themeMode={themeMode}
           onThemeChange={setThemeMode}
         />
+
+        {/* Decentralized Offline Mesh Alert Banner */}
+        <MeshOfflineIndicator variant="banner" />
 
         {/* Aion UI Matrix: Human-In-The-Loop (HITL) Checkpoint Barrier */}
         {hitlCheckpoint && (

@@ -1,6 +1,6 @@
 {
   "name": "multi-voice persona router",
-  "description": "Full-stack multi-voice persona router, neural synthesis dispatch engine, and agentic VTuber avatar orchestration suite.",
+  "description": "Full-stack multi-voice persona router, neural synthesis dispatch engine, and agentic VTuber avatar orchestration suite with offline mesh sync.",
   "requestFramePermissions": [
     "microphone"
   ],

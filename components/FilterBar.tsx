@@ -9,6 +9,8 @@ import {
   Search, Sparkles, ChevronDown, Mic, LayoutGrid, 
   GalleryHorizontalEnd, Sun, Moon, Radio, Network, Crown
 } from 'lucide-react';
+import { MeshOfflineIndicator } from './MeshOfflineIndicator';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type ThemeMode = 'light' | 'dark' | 'obsidian-gold';
 
@@ -181,6 +183,12 @@ const FilterBar: React.FC<FilterBarProps> = ({
                                 <span className="text-[11px] font-medium hidden sm:inline">15-Repo Matrix</span>
                             </button>
                         </div>
+
+                        {/* Offline Mesh Sync Status Pill */}
+                        <MeshOfflineIndicator variant="pill" />
+
+                        {/* PWA In-App Install Prompt */}
+                        <PWAInstallButton />
 
                         {/* Theme Toggle (Light -> Dark -> Obsidian Void & Luxora Gold) */}
                         <button

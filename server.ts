@@ -991,6 +991,60 @@ app.get('/api/camelot/telemetry', (req, res) => {
   });
 });
 
+// 12. Offline Mesh Sync: SQLite In-Memory CRDT Ledger Dump & Mirroring
+app.get('/api/mesh/sync-dump', (req, res) => {
+  const allWarrants = Array.from(warrantLedger.values());
+  res.json({
+    success: true,
+    snapshotTimestamp: Date.now(),
+    version: '1.0.0',
+    topology: TOPOLOGY_ENGINES,
+    warrants: allWarrants,
+    totalWarrants: warrantLedger.size,
+    duplicateRejections: duplicateWarrantRejections,
+    replaysPrevented: replaysPreventedCounter,
+    storageType: 'sqlite_in_memory_cr_dt',
+    syncProtocol: 'Camelot-Offline-Mesh-v1'
+  });
+});
+
+// 13. Offline Mesh Sync: Push Client IndexedDB Mutations into Server SQLite Ledger
+app.post('/api/mesh/sync-push', (req, res) => {
+  const { offlineWarrants = [], journalEntries = [] } = req.body;
+  let mergedCount = 0;
+  let replayGuardedCount = 0;
+
+  for (const warrant of offlineWarrants) {
+    if (!warrant || !warrant.idempotencyKey) continue;
+    if (warrantLedger.has(warrant.idempotencyKey)) {
+      // Replay prevention: Already exists in SQLite ledger
+      replayGuardedCount++;
+      duplicateWarrantRejections++;
+    } else {
+      // Commit into server ledger
+      warrantLedger.set(warrant.idempotencyKey, {
+        warrantId: warrant.warrantId,
+        idempotencyKey: warrant.idempotencyKey,
+        toolName: warrant.toolName || 'offline_invoked_tool',
+        issuedAt: warrant.issuedAt || Date.now(),
+        status: 'COMMITTED',
+        digest: warrant.digest,
+        result: warrant.result || {}
+      });
+      mergedCount++;
+    }
+  }
+
+  res.json({
+    success: true,
+    mergedCount,
+    replayGuardedCount,
+    serverLedgerTotal: warrantLedger.size,
+    processedJournalCount: journalEntries.length,
+    reconciledAt: Date.now()
+  });
+});
+
 
 // -------------------------------------------------------------
 // VITE MIDDLEWARE & SPA FALLBACK

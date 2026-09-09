@@ -243,3 +243,35 @@ export interface ReplayAttackSimulationResult {
   executionHalted: boolean;
   timestamp: number;
 }
+
+export interface OfflineMeshSyncStats {
+  warrantsCount: number;
+  enginesCount: number;
+  cachedRoutesCount: number;
+  cachedSynthesisCount: number;
+  pendingJournalCount: number;
+  lastSyncTimestamp: number;
+  isMeshOffline: boolean;
+  isSimulatedOffline: boolean;
+  serviceWorkerActive: boolean;
+  storageUsageBytes?: number;
+}
+
+export interface OfflineWarrantRecord {
+  warrantId: string;
+  idempotencyKey: string;
+  toolName: string;
+  issuedAt: number;
+  status: 'COMMITTED' | 'COMMITTED_OFFLINE' | 'REPLAY_GUARDED';
+  digest: string;
+  result: Record<string, any>;
+  origin: 'server_sqlite' | 'client_indexeddb';
+}
+
+export interface OfflineJournalEntry {
+  id?: number;
+  action: 'invoke_mcp' | 'route_voice' | 'synthesize_voice' | 'warrant_commit';
+  payload: any;
+  timestamp: number;
+  synced: boolean;
+}
