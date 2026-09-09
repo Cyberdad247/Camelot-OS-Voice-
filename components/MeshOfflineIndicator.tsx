@@ -73,15 +73,22 @@ export const MeshOfflineIndicator: React.FC<MeshOfflineIndicatorProps> = ({ vari
         className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 border ${
           isMeshOffline
             ? 'bg-amber-500/10 border-amber-500/40 text-amber-300 hover:bg-amber-500/20 shadow-sm shadow-amber-500/10'
+            : syncStatus === 'syncing'
+            ? 'bg-blue-500/15 border-blue-500/50 text-blue-300 hover:bg-blue-500/25 shadow-sm shadow-blue-500/10'
             : 'bg-zinc-900/60 border-zinc-800 text-zinc-300 hover:border-zinc-700 hover:text-white'
         }`}
-        title={isMeshOffline ? 'Mesh Offline: Operating via Local IndexedDB' : 'Mesh Synced: IndexedDB Ready'}
+        title={isMeshOffline ? 'Mesh Offline: Operating via Local IndexedDB' : syncStatus === 'syncing' ? 'Syncing with backend...' : 'Mesh Synced: IndexedDB Ready'}
       >
         <span className="relative flex h-2 w-2">
           {isMeshOffline ? (
             <>
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+            </>
+          ) : syncStatus === 'syncing' ? (
+            <>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
             </>
           ) : (
             <>
@@ -98,6 +105,14 @@ export const MeshOfflineIndicator: React.FC<MeshOfflineIndicatorProps> = ({ vari
               IndexedDB Active
             </span>
           </div>
+        ) : syncStatus === 'syncing' ? (
+          <div className="flex items-center gap-1.5 text-blue-300">
+            <RefreshCw className="w-3.5 h-3.5 text-blue-400 animate-spin" />
+            <span className="font-semibold text-blue-200">Syncing...</span>
+            <span className="hidden sm:inline text-[10px] text-blue-300/90 px-1.5 py-0.5 rounded bg-blue-400/15 border border-blue-400/30">
+              Pushing Cache
+            </span>
+          </div>
         ) : (
           <div className="flex items-center gap-1.5">
             <Database className="w-3.5 h-3.5 text-zinc-400" />
@@ -110,6 +125,23 @@ export const MeshOfflineIndicator: React.FC<MeshOfflineIndicatorProps> = ({ vari
           </div>
         )}
       </button>
+
+      {/* Floating Syncing Notification Toast when pushing changes */}
+      {syncStatus === 'syncing' && (
+        <div
+          id="mesh-syncing-toast"
+          className="fixed bottom-4 right-4 z-50 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-zinc-900/95 border border-blue-500/40 text-blue-200 shadow-xl backdrop-blur-md animate-fade-in"
+        >
+          <RefreshCw className="w-4 h-4 animate-spin text-blue-400" />
+          <div className="text-xs">
+            <div className="font-semibold text-blue-300 flex items-center gap-1.5">
+              <span>Syncing...</span>
+              <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-blue-500/20 text-blue-300">Online</span>
+            </div>
+            <div className="text-[11px] text-zinc-400">Pushing pending IndexedDB cache to backend</div>
+          </div>
+        </div>
+      )}
 
       {/* Floating Alert Banner if Mesh is Offline */}
       {isMeshOffline && variant !== 'pill' && (

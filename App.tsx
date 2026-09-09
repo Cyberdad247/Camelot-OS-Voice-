@@ -13,6 +13,7 @@ import AiResultCard from './components/AiResultCard';
 import { VtuberStudio } from './components/VtuberStudio';
 import { TopologyMatrix } from './components/TopologyMatrix';
 import { MeshOfflineIndicator } from './components/MeshOfflineIndicator';
+import { SyncNotification } from './components/SyncNotification';
 import { FilterState, AiRecommendation } from './types';
 import { Info, ShieldAlert, Check, X, Lock } from 'lucide-react';
 
@@ -296,6 +297,9 @@ const App: React.FC = () => {
              </div>
           </div>
       )}
+
+      {/* Global SyncManager Notification Status */}
+      <SyncNotification />
 
     </div>
   );

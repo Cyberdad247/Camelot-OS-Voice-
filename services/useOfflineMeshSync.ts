@@ -6,6 +6,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { OfflineMeshDb } from './offlineMeshDb';
+import { SyncManager } from './SyncManager';
 import { OfflineMeshSyncStats } from '../types';
 
 let globalSimulatedOffline = false;
@@ -35,17 +36,6 @@ export function useOfflineMeshSync() {
   const [serviceWorkerReady, setServiceWorkerReady] = useState<boolean>(false);
   const isSyncingRef = useRef<boolean>(false);
 
-  // Synchronize state with global listener
-  useEffect(() => {
-    const handleUpdate = () => {
-      setIsSimulatedOffline(globalSimulatedOffline);
-    };
-    listeners.add(handleUpdate);
-    return () => {
-      listeners.delete(handleUpdate);
-    };
-  }, []);
-
   const refreshStats = useCallback(async () => {
     try {
       const s = await OfflineMeshDb.getStats();
@@ -58,7 +48,25 @@ export function useOfflineMeshSync() {
     }
   }, [isOnline]);
 
-  // Bidirectional Synchronization: Mirror Server SQLite -> IndexedDB, Push Pending Journal -> Server
+  // Synchronize state with SyncManager and global listener
+  useEffect(() => {
+    const handleUpdate = () => {
+      setIsSimulatedOffline(globalSimulatedOffline);
+    };
+    listeners.add(handleUpdate);
+
+    const unsubscribeSyncManager = SyncManager.subscribe((syncState) => {
+      setSyncStatus(syncState.status);
+      refreshStats();
+    });
+
+    return () => {
+      listeners.delete(handleUpdate);
+      unsubscribeSyncManager();
+    };
+  }, [refreshStats]);
+
+  // Bidirectional Synchronization via SyncManager
   const forceSync = useCallback(async () => {
     if (isSyncingRef.current) return;
     if (!navigator.onLine || globalSimulatedOffline) {
@@ -68,49 +76,11 @@ export function useOfflineMeshSync() {
     }
 
     isSyncingRef.current = true;
-    setSyncStatus('syncing');
-
     try {
-      // 1. Pull server SQLite CRDT ledger dump
-      const dumpRes = await fetch('/api/mesh/sync-dump', {
-        headers: { 'Cache-Control': 'no-cache' }
-      });
-
-      if (dumpRes.ok) {
-        const dumpData = await dumpRes.json();
-        await OfflineMeshDb.mirrorServerDump({
-          warrants: dumpData.warrants || [],
-          topology: dumpData.topology || [],
-          snapshotTimestamp: dumpData.snapshotTimestamp || Date.now()
-        });
-      }
-
-      // 2. Push any client-side offline journal mutations back to server
-      const pendingJournal = await OfflineMeshDb.getPendingJournalEntries();
-      if (pendingJournal.length > 0) {
-        const offlineWarrants = pendingJournal
-          .filter(j => j.action === 'warrant_commit' && j.payload)
-          .map(j => j.payload);
-
-        const pushRes = await fetch('/api/mesh/sync-push', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            offlineWarrants,
-            journalEntries: pendingJournal
-          })
-        });
-
-        if (pushRes.ok) {
-          const ids = pendingJournal.map(j => j.id!).filter(id => id !== undefined);
-          await OfflineMeshDb.markJournalEntriesSynced(ids);
-        }
-      }
-
-      setSyncStatus('synced');
+      await SyncManager.syncPendingChanges();
       await refreshStats();
     } catch (err) {
-      console.warn('[OfflineMeshSync] Sync attempt failed, falling back to local cache:', err);
+      console.warn('[OfflineMeshSync] Sync attempt failed:', err);
       setSyncStatus('error');
     } finally {
       isSyncingRef.current = false;

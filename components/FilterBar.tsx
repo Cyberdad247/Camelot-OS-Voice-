@@ -177,10 +177,10 @@ const FilterBar: React.FC<FilterBarProps> = ({
                             <button
                                 onClick={() => onViewModeChange('topology')}
                                 className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs transition-all ${viewMode === 'topology' ? 'bg-purple-600 text-white shadow-sm font-semibold' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}
-                                title="15-Repo Orchestration & MCP Matrix"
+                                title="Unified 21-Repo Orchestration & Assimilation Matrix"
                             >
                                 <Network size={14} />
-                                <span className="text-[11px] font-medium hidden sm:inline">15-Repo Matrix</span>
+                                <span className="text-[11px] font-medium hidden sm:inline">21-Repo Matrix</span>
                             </button>
                         </div>
 

@@ -275,3 +275,168 @@ export interface OfflineJournalEntry {
   timestamp: number;
   synced: boolean;
 }
+
+// -------------------------------------------------------------
+// ASSIMILATION PROTOCOL & SQUAD ORCHESTRATION TYPES
+// -------------------------------------------------------------
+export interface AssimilatedRepoInfo {
+  id: string;
+  repo: string;
+  name: string;
+  target_layer: string;
+  topology_layer: TopologyLayer;
+  role: string;
+  capabilities: string[];
+  latency_ms: number;
+  vram_mb: number;
+  status: 'assimilated_active' | 'syncing' | 'offline_cached';
+}
+
+export interface AssimilationCrystal {
+  crystal_id: string;
+  version: string;
+  identity: string;
+  architecture: string;
+  system_state: string;
+  timestamp: string;
+  assimilated_repositories: AssimilatedRepoInfo[];
+  execution_constraints: {
+    hardware_floor: string;
+    isolation_mechanic: string;
+    heimdall_governance: string;
+    airgap_trigger: string;
+    neurosymbolic_proof: string;
+  };
+  commit_directive: string;
+  sealed_status: string;
+}
+
+export interface SquadAgentTask {
+  id: string;
+  agentRole: 'Sir_Codex' | 'Sir_Boris' | 'Sir_Stitch' | 'Sir_Hydron' | 'Sir_Helio' | 'Sir_Octavian' | 'Lukas' | 'Anya_Ω' | 'Merlin_Ω';
+  title: string;
+  squadType: 'frontend' | 'security' | 'voice_synthesis' | 'research' | 'bare_metal';
+  targetRepo: string;
+  status: 'queued' | 'executing' | 'completed' | 'verified';
+  latencyMs: number;
+  ramDeltaMB: number;
+  outputPayload?: string;
+}
+
+export interface SquadDagExecutionResult {
+  dagId: string;
+  initiative: string;
+  status: 'SEALED_AND_VERIFIED';
+  totalTasks: number;
+  completedTasks: number;
+  executionTimeMs: number;
+  tasks: SquadAgentTask[];
+  consensusScore: number;
+  memoryDeltaTotalMB: number;
+  enterpriseChannelBroadcast: {
+    channel: string;
+    messageId: string;
+    delivered: boolean;
+  };
+}
+
+export interface AmbientMemoryNode {
+  id: string;
+  timestamp: number;
+  sourceDevice: 'OMI_Wearable_BLE' | 'Realtime_Voice_Mic' | 'Desktop_SenseVoice';
+  transcript: string;
+  extractedSlots: Record<string, string>;
+  spatialContext: string;
+  importanceWeight: number;
+  vadLatencyMs: number;
+}
+
+export interface CyberdadNodeInfo {
+  repo: string;
+  name: string;
+  layer: string;
+  vfs_mount: string;
+  tier: string;
+  role: string;
+  latency_ms: number;
+  vram_mb: number;
+  status: string;
+}
+
+export interface CyberdadCrystal {
+  crystal_id: string;
+  version: string;
+  identity: string;
+  architecture: string;
+  system_state: string;
+  operators: string[];
+  timestamp: string;
+  integrated_nodes: Record<string, CyberdadNodeInfo>;
+  hardware_and_safety_constraints: {
+    hardware_ceiling: string;
+    isolation: string;
+    governance: string;
+    airgap_trigger: string;
+    proof_check: string;
+  };
+  commit_directive: string;
+  sealed_status: string;
+}
+
+export interface SkillscriptTrialResult {
+  runId: string;
+  macroScript: string;
+  sandbox: string;
+  status: 'MUTATION_VERIFIED' | 'FAILED';
+  mutationTarget: string;
+  astDiffLines: number;
+  executionTimeMs: number;
+  ramDeltaMB: number;
+  operator: string;
+  proofHash: string;
+  gepPatchApplied: boolean;
+  logs: string[];
+}
+
+export interface GoLockResult {
+  command: '//GO';
+  status: 'COMMITTED_AND_SEALED';
+  targetBranch: 'main';
+  activeNodesCount: number;
+  crystalId: string;
+  warrantSignature: string;
+  timestamp: number;
+  committedRepositories: string[];
+  message: string;
+}
+
+// -------------------------------------------------------------
+// SYNC MANAGER & LOCAL STORAGE / INDEXEDDB INTEGRATION TYPES
+// -------------------------------------------------------------
+export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'offline' | 'error';
+
+export interface PendingChange {
+  id: string;
+  source: 'local_storage' | 'indexed_db';
+  action: string;
+  endpoint?: string;
+  method?: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  payload: any;
+  timestamp: number;
+  retryCount: number;
+}
+
+export interface SyncNotificationState {
+  status: SyncStatus;
+  message: string;
+  isOnline: boolean;
+  pendingCount: number;
+  syncedCount: number;
+  lastSyncedTimestamp: number | null;
+  error?: string | null;
+  currentBatchItem?: number;
+  totalBatchItems?: number;
+  batchActionName?: string;
+  batchProgressPercent?: number;
+}
+
