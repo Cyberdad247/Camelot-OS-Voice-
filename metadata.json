@@ -1,0 +1,10 @@
+{
+  "name": "multi-voice persona router",
+  "description": "Full-stack multi-voice persona router, neural synthesis dispatch engine, and agentic VTuber avatar orchestration suite.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,69 @@
+/* Camelot-OS v1000.59 Sovereign Design Tokens */
+:root {
+  --color-obsidian-bg: #060709;
+  --color-obsidian-surface: #0c0e12;
+  --color-obsidian-border: #1a1d26;
+  --color-luxora-gold: #dfba50;
+  --color-luxora-gold-light: #f7e8b5;
+  --color-luxora-gold-glow: rgba(223, 186, 80, 0.22);
+}
+
+/* Obsidian Void & Luxora Gold Theme Overrides */
+html.theme-obsidian-gold body {
+  background-color: #060709 !important;
+  color: #f7e8b5 !important;
+}
+
+html.theme-obsidian-gold .bg-white\/80,
+html.theme-obsidian-gold .dark\:bg-zinc-900\/80 {
+  background-color: rgba(12, 14, 18, 0.88) !important;
+  border-color: #242938 !important;
+}
+
+html.theme-obsidian-gold .bg-zinc-900,
+html.theme-obsidian-gold .dark\:bg-zinc-900,
+html.theme-obsidian-gold .dark\:bg-zinc-950 {
+  background-color: #0c0e12 !important;
+  border-color: rgba(223, 186, 80, 0.25) !important;
+}
+
+html.theme-obsidian-gold .bg-zinc-100,
+html.theme-obsidian-gold .dark\:bg-zinc-800 {
+  background-color: #12151c !important;
+  border-color: rgba(223, 186, 80, 0.18) !important;
+}
+
+html.theme-obsidian-gold .text-zinc-900,
+html.theme-obsidian-gold .dark\:text-white {
+  color: #fdfbf7 !important;
+}
+
+html.theme-obsidian-gold .text-zinc-400,
+html.theme-obsidian-gold .dark\:text-zinc-400 {
+  color: #c4b58e !important;
+}
+
+html.theme-obsidian-gold .text-indigo-600,
+html.theme-obsidian-gold .dark\:text-indigo-400,
+html.theme-obsidian-gold .text-purple-600,
+html.theme-obsidian-gold .dark\:text-purple-400 {
+  color: #dfba50 !important;
+}
+
+html.theme-obsidian-gold .bg-indigo-600,
+html.theme-obsidian-gold .bg-purple-600 {
+  background-color: #dfba50 !important;
+  color: #060709 !important;
+  font-weight: 700 !important;
+}
+
+html.theme-obsidian-gold .border-zinc-200,
+html.theme-obsidian-gold .dark\:border-zinc-800,
+html.theme-obsidian-gold .dark\:border-zinc-700 {
+  border-color: rgba(223, 186, 80, 0.22) !important;
+}
+
+html.theme-obsidian-gold .luxora-accent-border {
+  border-color: #dfba50 !important;
+  box-shadow: 0 0 15px rgba(223, 186, 80, 0.15) !important;
+}
